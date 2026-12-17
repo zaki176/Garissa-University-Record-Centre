@@ -1,0 +1,117 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "System Administrator",
+      "email": "admin@garissauniversity.ac.ke",
+      "password": "Admin@123",
+      "role": "Administrator",
+      "department": "Administration",
+      "status": "Active"
+    },
+    {
+      "id": "2",
+      "name": "Records Officer",
+      "email": "officer@garissauniversity.ac.ke",
+      "password": "Officer@123",
+      "role": "Records Officer",
+      "department": "Records Centre",
+      "status": "Active"
+    }
+  ],
+  "departments": [
+    {
+      "id": "1",
+      "name": "Administration",
+      "code": "ADM"
+    },
+    {
+      "id": "2",
+      "name": "School of Pure and Applied Sciences",
+      "code": "SPAS"
+    },
+    {
+      "id": "3",
+      "name": "Finance",
+      "code": "FIN"
+    },
+    {
+      "id": "4",
+      "name": "Human Resources",
+      "code": "HR"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Student Records",
+      "code": "STU"
+    },
+    {
+      "id": "2",
+      "name": "Staff Records",
+      "code": "STA"
+    },
+    {
+      "id": "3",
+      "name": "Financial Records",
+      "code": "FIN"
+    },
+    {
+      "id": "4",
+      "name": "Administrative Records",
+      "code": "ADM"
+    }
+  ],
+  "records": [
+    {
+      "id": "1",
+      "reference": "GAR/ADM/2026/001",
+      "title": "University Administrative Report",
+      "department": "Administration",
+      "category": "Administrative Records",
+      "recordType": "Physical",
+      "status": "Available",
+      "dateReceived": "2026-01-15"
+    },
+    {
+      "id": "2",
+      "reference": "GAR/SPAS/2026/002",
+      "title": "Academic Department Annual Report",
+      "department": "School of Pure and Applied Sciences",
+      "category": "Administrative Records",
+      "recordType": "Digital",
+      "status": "Available",
+      "dateReceived": "2026-02-10"
+    },
+    {
+      "id": "3",
+      "reference": "GAR/HR/2026/003",
+      "title": "Staff Establishment Records",
+      "department": "Human Resources",
+      "category": "Staff Records",
+      "recordType": "Physical",
+      "status": "Borrowed",
+      "dateReceived": "2026-03-05"
+    }
+  ],
+  "requests": [
+    {
+      "id": "1",
+      "recordReference": "GAR/ADM/2026/001",
+      "requestedBy": "Records Officer",
+      "status": "Pending",
+      "requestDate": "2026-12-15"
+    }
+  ],
+  "borrowings": [
+    {
+      "id": "1",
+      "recordReference": "GAR/HR/2026/003",
+      "borrowedBy": "Human Resources",
+      "status": "Borrowed",
+      "borrowDate": "2026-12-10",
+      "returnDate": "2026-12-20"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Garissa University Record Centre Management System">
+    <title>GURCMS | Garissa University</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="university-logo">
+                <i class="fas fa-building-columns"></i>
+            </div>
+            <h1>GARISSA UNIVERSITY</h1>
+            <p class="login-subtitle">Record Centre Management System</p>
+
+            <div class="login-heading">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access the records management system.</p>
+            </div>
+
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <p id="loginError" class="error-message"></p>
+                <button type="submit" class="login-button" id="loginButton">
+                    Sign In <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Garissa University</p>
+                <small>Official Records Management Portal</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div id="app" class="app hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-building-columns"></i></div>
+                <div>
+                    <h2>GARISSA</h2>
+                    <span>UNIVERSITY</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+                </button>
+                <button class="nav-link" data-page="records">
+                    <i class="fas fa-folder-open"></i><span>Records Management</span>
+                </button>
+                <button class="nav-link" data-page="departments">
+                    <i class="fas fa-building"></i><span>Departments</span>
+                </button>
+                <button class="nav-link" data-page="categories">
+                    <i class="fas fa-layer-group"></i><span>Categories</span>
+                </button>
+                <button class="nav-link" data-page="users">
+                    <i class="fas fa-users"></i><span>User Management</span>
+                </button>
+
+                <div class="sidebar-label">ARCHIVES</div>
+
+                <button class="nav-link" data-page="physical">
+                    <i class="fas fa-box-archive"></i><span>Physical Archives</span>
+                </button>
+                <button class="nav-link" data-page="digital">
+                    <i class="fas fa-file-pdf"></i><span>Digital Archives</span>
+                </button>
+                <button class="nav-link" data-page="requests">
+                    <i class="fas fa-inbox"></i><span>File Requests</span>
+                </button>
+                <button class="nav-link" data-page="borrowing">
+                    <i class="fas fa-right-left"></i><span>Borrowing & Returns</span>
+                </button>
+
+                <div class="sidebar-label">MANAGEMENT</div>
+
+                <button class="nav-link" data-page="retention">
+                    <i class="fas fa-clock"></i><span>Retention & Disposal</span>
+                </button>
+                <button class="nav-link" data-page="reports">
+                    <i class="fas fa-chart-column"></i><span>Reports</span>
+                </button>
+                <button class="nav-link" data-page="audit">
+                    <i class="fas fa-clipboard-list"></i><span>Audit Logs</span>
+                </button>
+                <button class="nav-link" data-page="settings">
+                    <i class="fas fa-gear"></i><span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span>System Online</span>
+                </div>
+                <button id="logoutButton" class="logout-button">
+                    <i class="fas fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2 id="pageHeading">Dashboard</h2>
+                        <p>Garissa University / Record Centre</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <strong id="userName">Administrator</strong>
+                            <small id="userRole">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <!-- DASHBOARD -->
+                <section class="page-section active" id="dashboardPage">
+                    <div class="welcome-banner">
+                        <div>
+                            <span class="welcome-tag">UNIVERSITY RECORDS MANAGEMENT</span>
+                            <h1>Welcome to GURCMS</h1>
+                            <p>Manage, preserve and retrieve university records efficiently.</p>
+                        </div>
+                        <i class="fas fa-building-columns banner-icon"></i>
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Records Overview</h3>
+                            <p>Current information from the records database.</p>
+                        </div>
+                        <button class="outline-button" id="refreshDashboard">
+                            <i class="fas fa-rotate"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-folder"></i></div>
+                            <div><p>Total Records</p><h2 id="totalRecords">0</h2><small>Registered records</small></div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-box-archive"></i></div>
+                            <div><p>Physical Records</p><h2 id="physicalRecords">0</h2><small>Physical files</small></div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-file-pdf"></i></div>
+                            <div><p>Digital Records</p><h2 id="digitalRecords">0</h2><small>Digital files</small></div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                            <div><p>Pending Requests</p><h2 id="pendingRequests">0</h2><small>Awaiting review</small></div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon red"><i class="fas fa-arrow-up-from-bracket"></i></div>
+                            <div><p>Borrowed Records</p><h2 id="borrowedRecords">0</h2><small>Currently borrowed</small></div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon teal"><i class="fas fa-building"></i></div>
+                            <div><p>Departments</p><h2 id="totalDepartments">0</h2><small>Registered departments</small></div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div><h3>Recent Records</h3><p>Latest registered records</p></div>
+                                <button class="text-button" data-goto="records">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr><th>Reference</th><th>Record Title</th><th>Department</th><th>Type</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody id="recentRecordsTable">
+                                        <tr><td colspan="5" class="empty-state">Loading records...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel activity-panel">
+                            <div class="panel-heading">
+                                <div><h3>System Information</h3><p>Application status</p></div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon green"><i class="fas fa-database"></i></span>
+                                <div><strong>Database connection</strong><small id="databaseStatus">Checking...</small></div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon blue"><i class="fas fa-shield-halved"></i></span>
+                                <div><strong>Signed-in user</strong><small id="signedInUser">Administrator</small></div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon purple"><i class="fas fa-building"></i></span>
+                                <div><strong>Institution</strong><small>Garissa University</small></div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon orange"><i class="fas fa-server"></i></span>
+                                <div><strong>Application</strong><small>Development version</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- OTHER MODULE CONTAINERS -->
+                <section class="page-section" id="recordsPage">
+                    <div class="section-heading">
+                        <div><h3>Records Management</h3><p>Register and manage university records.</p></div>
+                        <button class="primary-button" id="openRecordModule">
+                            <i class="fas fa-plus"></i> Add Record
+                        </button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="recordSearch" placeholder="Search records...">
+                            <select id="recordFilter">
+                                <option value="">All record types</option>
+                                <option value="Physical">Physical</option>
+                                <option value="Digital">Digital</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Reference</th><th>Title</th><th>Department</th><th>Category</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody id="recordsTable"><tr><td colspan="7" class="empty-state">Records module will load here.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="page-section" id="departmentsPage">
+                    <div class="section-heading">
+                        <div><h3>Departments</h3><p>Manage university departments.</p></div>
+                        <button class="primary-button" data-module="departments"><i class="fas fa-plus"></i> Add Department</button>
+                    </div>
+                    <div class="panel"><div class="table-responsive"><table><thead><tr><th>Department Name</th><th>Code</th><th>Actions</th></tr></thead><tbody id="departmentsTable"></tbody></table></div></div>
+                </section>
+
+                <section class="page-section" id="categoriesPage">
+                    <div class="section-heading"><div><h3>Record Categories</h3><p>Manage record classifications.</p></div><button class="primary-button" data-module="categories"><i class="fas fa-plus"></i> Add Category</button></div>
+                    <div class="panel"><div class="table-responsive"><table><thead><tr><th>Category Name</th><th>Code</th><th>Actions</th></tr></thead><tbody id="categoriesTable"></tbody></table></div></div>
+                </section>
+
+                <section class="page-section" id="usersPage">
+                    <div class="section-heading"><div><h3>User Management</h3><p>Manage authorized system users.</p></div><button class="primary-button" data-module="users"><i class="fas fa-user-plus"></i> Add User</button></div>
+                    <div class="panel"><div class="table-responsive"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
+                </section>
+
+                <section class="page-section" id="physicalPage">
+                    <div class="section-heading"><div><h3>Physical Archives</h3><p>Manage physical file storage locations.</p></div></div>
+                    <div class="panel module-intro"><i class="fas fa-box-archive"></i><h3>Physical Archives Management</h3><p>Building, room, cabinet, shelf and box tracking will be implemented in the archives phase.</p></div>
+                </section>
+
+                <section class="page-section" id="digitalPage">
+                    <div class="section-heading"><div><h3>Digital Archives</h3><p>Manage electronic university documents.</p></div></div>
+                    <div class="panel module-intro"><i class="fas fa-file-pdf"></i><h3>Digital Document Management</h3><p>Secure document uploads, previews and retrieval will be implemented in the archives phase.</p></div>
+                </section>
+
+                <section class="page-section" id="requestsPage">
+                    <div class="section-heading"><div><h3>File Requests</h3><p>Review and manage requests for records.</p></div></div>
+                    <div class="panel"><div class="table-responsive"><table><thead><tr><th>Record Reference</th><th>Requested By</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="requestsTable"></tbody></table></div></div>
+                </section>
+
+                <section class="page-section" id="borrowingPage">
+                    <div class="section-heading"><div><h3>Borrowing & Returns</h3><p>Track issued files and returns.</p></div></div>
+                    <div class="panel"><div class="table-responsive"><table><thead><tr><th>Record Reference</th><th>Borrowed By</th><th>Borrow Date</th><th>Return Date</th><th>Status</th></tr></thead><tbody id="borrowingTable"></tbody></table></div></div>
+                </section>
+
+                <section class="page-section" id="retentionPage">
+                    <div class="section-heading"><div><h3>Retention & Disposal</h3><p>Manage record retention schedules and authorized disposal.</p></div></div>
+                    <div class="panel module-intro"><i class="fas fa-clock"></i><h3>Records Lifecycle Management</h3><p>Retention schedules, review workflows and disposal approvals will be implemented in a later phase.</p></div>
+                </section>
+
+                <section class="page-section" id="reportsPage">
+                    <div class="section-heading"><div><h3>Reports</h3><p>University records reports and statistics.</p></div></div>
+                    <div class="panel module-intro"><i class="fas fa-chart-column"></i><h3>Reports and Analytics</h3><p>Printable and downloadable reports will be implemented in the reporting phase.</p></div>
+                </section>
+
+                <section class="page-section" id="auditPage">
+                    <div class="section-heading"><div><h3>Audit Logs</h3><p>Review system activities and changes.</p></div></div>
+                    <div class="panel module-intro"><i class="fas fa-clipboard-list"></i><h3>System Audit Trail</h3><p>Activity tracking will be implemented as the management modules are developed.</p></div>
+                </section>
+
+                <section class="page-section" id="settingsPage">
+                    <div class="section-heading"><div><h3>Settings</h3><p>System configuration and preferences.</p></div></div>
+                    <div class="panel module-intro"><i class="fas fa-gear"></i><h3>System Settings</h3><p>System configuration will be developed in the settings phase.</p></div>
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                <p>© 2026 Garissa University | Record Centre Management System</p>
+                <span>GURCMS · Development Version</span>
+            </footer>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
